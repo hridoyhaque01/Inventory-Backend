@@ -4,6 +4,7 @@ import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { ThrottlerModule, ThrottlerModuleOptions } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { UsersModule } from './app/users/users.module';
 import { AppConfig, envConfig, PrismaService, RedisService } from './config';
 import { MailService } from './config/mails/mail.service';
 import { UploadService } from './config/multer/upload.service';
@@ -31,6 +32,7 @@ import { UploadService } from './config/multer/upload.service';
       },
       inject: [ConfigService],
     }),
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [
