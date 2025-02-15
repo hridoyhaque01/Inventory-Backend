@@ -7,6 +7,11 @@ import * as path from 'path';
 import { AppModule } from './app.module';
 import { corsConfig, GlobalFilter } from './config';
 
+(BigInt.prototype as any).toJSON = function () {
+  const int = Number.parseInt(this.toString());
+  return int ?? this.toString();
+};
+
 dotenv.config();
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {

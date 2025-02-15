@@ -191,7 +191,7 @@ export class UsersService {
         });
         await validateOrReject(formData);
       }
-      if (formData?.username || formData?.imageUrl) {
+      if (formData?.username || formData?.image_url) {
         const user = await this.db.updateProfile(formData, id);
         const serializedUser = new SerializedUserData(user);
         const response = instanceToPlain(serializedUser);

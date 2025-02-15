@@ -1,9 +1,12 @@
+import { BullModule } from '@nestjs/bullmq';
 import { Module, OnModuleInit } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { ThrottlerModule, ThrottlerModuleOptions } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { DealersModule } from './app/dealers/dealers.module';
+import { ProductsModule } from './app/products/products.module';
 import { UsersModule } from './app/users/users.module';
 import { AppConfig, envConfig, PrismaService, RedisService } from './config';
 import { MailService } from './config/mails/mail.service';
@@ -32,7 +35,15 @@ import { UploadService } from './config/multer/upload.service';
       },
       inject: [ConfigService],
     }),
+    BullModule.forRoot({
+      connection: {
+        host: 'localhost',
+        port: 6379,
+      },
+    }),
     UsersModule,
+    ProductsModule,
+    DealersModule,
   ],
   controllers: [AppController],
   providers: [

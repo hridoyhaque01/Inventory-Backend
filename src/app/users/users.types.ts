@@ -1,5 +1,5 @@
 interface ISignUp {
-  imageUrl?: string;
+  image_url?: string;
   username: string;
   email: string;
   password: string;
@@ -25,7 +25,7 @@ interface IPasswordChange {
 
 interface IProfileUpdate {
   username?: string;
-  imageUrl?: string;
+  image_url?: string;
 }
 
 export type {

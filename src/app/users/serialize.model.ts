@@ -15,7 +15,7 @@ export class SerializedUserData {
     const env = envConfig();
     Object.assign(this, partial);
     Object.keys(this).forEach((key) => {
-      if (key == 'imageUrl') {
+      if (key == 'image_url') {
         if (this[key] == 'N/A') {
           this[key] = `${env.server.host}/uploads/common/profile.webp`;
         } else {

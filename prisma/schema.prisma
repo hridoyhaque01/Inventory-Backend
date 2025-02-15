@@ -8,26 +8,83 @@ datasource db {
 }
 
 model User {
-  id        String    @id @default(uuid())
-  email     String    @unique
-  username  String?   @default("N/A")
-  password  String
+  id         String    @id @default(uuid())
+  email      String    @unique
+  username   String?   @default("N/A")
+  password   String
+  image_url  String    @default("N/A")
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
   products   Product[]
-  imageUrl  String    @default("N/A")
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  dealers    Dealer[]
 }
 
 model Product {
-  id             String   @id @default(uuid())
-  brand_code     String
-  brand_name     String
-  sub_brand_name String?  @default("N/A")
-  category       Category
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
-  user_id        String?
-  user           User?    @relation(fields: [user_id], references: [id])
+  id              String           @id @default(uuid())
+  brand_name      String
+  brand_code      String           @unique
+  sub_brand_name  String?          @default("N/A")
+  product_name    String
+  product_code    String           @unique
+  quantity        Int              @default(0)
+  category        Category
+  created_at      DateTime         @default(now())
+  updated_at      DateTime         @updatedAt
+  user            User?            @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id         String?
+  stocks          Stock[]
+  product_history ProductHistory[]
+}
+
+model Dealer {
+  id              String           @id @default(uuid())
+  name            String
+  email           String?          @default("N/A")
+  phone           String?          @default("N/A")
+  address         String?          @default("N/A")
+  provide_service String?          @default("N/A")
+  total_amount    BigInt           @default(0)
+  paid_amount     BigInt           @default(0)
+  due_amount      BigInt           @default(0)
+  created_at      DateTime         @default(now())
+  updated_at      DateTime         @updatedAt
+  store           User             @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id         String
+  product_history ProductHistory[]
+}
+
+model Stock {
+  id                 String           @id @default(uuid())
+  product            Product          @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  product_id         String
+  quantity           Int
+  quantity_left      Int
+  price              BigInt
+  guarantee_date     String           @default("N/A")
+  guarantee_duration String           @default("N/A")
+  warranty_date      String           @default("N/A")
+  warranty_duration  String           @default("N/A")
+  created_at         DateTime         @default(now())
+  updated_at         DateTime         @updatedAt
+  product_history    ProductHistory[]
+}
+
+model ProductHistory {
+  id            String   @id @default(uuid())
+  product       Product  @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  product_id    String
+  dealer        Dealer   @relation(fields: [dealer_id], references: [id], onDelete: Cascade)
+  dealer_id     String
+  stock         Stock    @relation(fields: [stock_id], references: [id], onDelete: Cascade)
+  stock_id      String
+  quantity      Int
+  price         BigInt   @default(0)
+  total_amount  BigInt   @default(0)
+  paid_amount   BigInt   @default(0)
+  due_amount    BigInt   @default(0)
+  purchase_date DateTime @default(now())
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
 }
 
 enum Category {

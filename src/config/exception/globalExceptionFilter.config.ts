@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { ValidationError } from 'class-validator';
 import { Response } from 'express';
-import { loggerConfig } from '..';
+import { errorCodes, loggerConfig } from '..';
 
 @Catch()
 class GlobalExceptionFilter implements ExceptionFilter {
@@ -29,8 +29,14 @@ class GlobalExceptionFilter implements ExceptionFilter {
 
     let errorMessage = 'An unexpected error occurred';
     loggerConfig.error(`errorResponse: ${JSON.stringify(errorResponse)}`);
-
-    if (Array.isArray(errorResponse)) {
+    if (
+      errorResponse['message'] &&
+      errorResponse['message']['name'] === 'PrismaClientKnownRequestError'
+    ) {
+      const target = errorResponse['message']['meta']?.target?.[0];
+      const code = errorResponse['message']['code'];
+      errorMessage = errorCodes[code] || target || errorMessage;
+    } else if (Array.isArray(errorResponse)) {
       errorMessage = this.extractValidationMessages(errorResponse);
     } else if (
       typeof errorResponse === 'object' &&
@@ -64,7 +70,7 @@ class GlobalExceptionFilter implements ExceptionFilter {
           messages.push(...Object.values(error.constraints));
         }
         if (error.children && error.children.length) {
-          collectMessages(error.children); // Recursively handle nested errors
+          collectMessages(error.children);
         }
       });
     };

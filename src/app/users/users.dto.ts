@@ -70,7 +70,7 @@ class UserProfileUpdateDto {
   username: string;
 
   @Expose()
-  imageUrl?: string;
+  image_url?: string;
 }
 
 export {

@@ -225,7 +225,6 @@ export class DbService {
       },
       data: {
         password,
-        updatedAt: new Date(),
       },
     });
     return;
@@ -261,14 +260,14 @@ export class DbService {
 
     const { host } = envConfig().server;
 
-    let imageUrl = user.imageUrl;
-    if (data?.imageUrl) {
-      const url = data?.imageUrl?.split(`${host}/`)[1];
-      imageUrl = await this.uploadService.moveImage(url, 'users');
-      this.uploadService.removeImage(user.imageUrl);
+    let image_url = user.image_url;
+    if (data?.image_url) {
+      const url = data?.image_url?.split(`${host}/`)[1];
+      image_url = await this.uploadService.moveImage(url, 'users');
+      this.uploadService.removeImage(user.image_url);
     }
 
-    loggerConfig.info(`imageUrl ${imageUrl}`);
+    loggerConfig.info(`image_url ${image_url}`);
 
     return await this.db.user.update({
       where: {
@@ -276,8 +275,7 @@ export class DbService {
       },
       data: {
         ...data,
-        imageUrl,
-        updatedAt: new Date(),
+        image_url,
       },
     });
   }
