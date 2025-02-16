@@ -1,3 +1,5 @@
+import { PurchaseType } from 'src/config';
+
 const getUnixTime = (type: string = 's', extraTime: number = 0): number => {
   const time = Date.now();
   const extraMilliseconds = extraTime * 60 * 1000;
@@ -27,4 +29,16 @@ const isEmptyObj = (obj: Record<string, any>) => {
   return Object.entries(obj).length === 0;
 };
 
-export { filterUndefined, getOtp, getUnixTime, isEmptyObj };
+const getPurchaseType = (amount: number = 0, totalAmount: number = 0) => {
+  if (amount === 0) {
+    return PurchaseType.fullPay;
+  } else if (amount > 0) {
+    return PurchaseType.partial;
+  } else if (amount > totalAmount) {
+    return PurchaseType.extraPay;
+  } else {
+    return PurchaseType.duePay;
+  }
+};
+
+export { filterUndefined, getOtp, getPurchaseType, getUnixTime, isEmptyObj };

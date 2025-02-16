@@ -4,7 +4,7 @@ import { validateOrReject } from 'class-validator';
 import { ErrorResponse, loggerConfig } from 'src/config';
 import { filterUndefined, isEmptyObj } from 'src/utils';
 import { DbService } from './db.service';
-import { CreateDealer } from './dealers.dto';
+import { CreateDealer, DealerPayment } from './dealers.dto';
 
 @Injectable()
 export class DealersService {
@@ -55,6 +55,28 @@ export class DealersService {
         );
       }
       const dealer = await this.db.updateDealer(filteredData, dealerId);
+      return dealer;
+    } catch (error) {
+      loggerConfig.error(`Forgot password error: ${error}`);
+      if (error instanceof ErrorResponse) {
+        throw error;
+      }
+      throw new ErrorResponse(error, HttpStatus.BAD_REQUEST);
+    }
+  }
+
+  async pay(dealerId: string, data: string) {
+    try {
+      loggerConfig.info(`Pay dealer request data: ${data}`);
+      if (!data) {
+        throw new ErrorResponse('Invalid data', HttpStatus.BAD_REQUEST);
+      }
+      const parsedData = JSON.parse(data);
+      const formData = plainToClass(DealerPayment, parsedData, {
+        excludeExtraneousValues: true,
+      });
+      await validateOrReject(formData);
+      const dealer = await this.db.payDealer(dealerId, formData);
       return dealer;
     } catch (error) {
       loggerConfig.error(`Forgot password error: ${error}`);

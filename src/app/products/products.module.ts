@@ -1,4 +1,3 @@
-import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
@@ -13,9 +12,6 @@ import { ProductsService } from './products.service';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: jwtConfig,
-    }),
-    BullModule.registerQueue({
-      name: 'product-purchase-queue',
     }),
   ],
   controllers: [ProductsController],

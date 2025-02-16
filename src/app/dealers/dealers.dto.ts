@@ -1,5 +1,5 @@
 import { Expose, Transform } from 'class-transformer';
-import { IsNotEmpty } from 'class-validator';
+import { IsNotEmpty, IsNumber } from 'class-validator';
 
 export class CreateDealer {
   @IsNotEmpty({ message: 'Dealer name is required' })
@@ -38,4 +38,15 @@ export class UpdateDealer {
 
   @Expose()
   provide_service?: string;
+}
+
+export class DealerPayment {
+  @IsNumber({}, { message: 'Amount must be a number' })
+  @IsNotEmpty({ message: 'Amount is required' })
+  @Expose()
+  amount?: number;
+
+  @IsNotEmpty({ message: 'Payment date is required' })
+  @Expose()
+  payment_date?: string;
 }

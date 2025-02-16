@@ -78,4 +78,57 @@ export class ProductsController {
       message: 'Product purchased successfully',
     });
   }
+
+  @UseGuards(AuthGuard)
+  @Get('/purchase-history')
+  async purchaseHistory(@Res() res: Response) {
+    const history = await this.service.history();
+    if (history?.length === 0) {
+      return res.status(404).json({
+        data: null,
+        status: 404,
+        message: 'No purchase history found',
+      });
+    } else {
+      return res.status(200).json({
+        data: history,
+        status: HttpStatus.OK,
+        message: 'Purchase history fetched successfully',
+      });
+    }
+  }
+
+  @UseGuards(AuthGuard)
+  @Get('/purchase-history/:id')
+  async findPurchaseHistory(@Param('id') id: string, @Res() res: Response) {
+    const history = await this.service.findHistory(id);
+    if (history?.length === 0) {
+      return res.status(404).json({
+        data: null,
+        status: 404,
+        message: 'No purchase history found',
+      });
+    } else {
+      return res.status(200).json({
+        data: history,
+        status: HttpStatus.OK,
+        message: 'Purchase history fetched successfully',
+      });
+    }
+  }
+
+  @UseGuards(AuthGuard)
+  @Patch('/update-purchase/:id')
+  async updatePurchaseProduct(
+    @Body('data') data: string,
+    @Param('id') id: string,
+    @Res() res: Response,
+  ) {
+    const product = await this.service.updatePurchase(id, data);
+    return res.status(201).json({
+      data: product,
+      status: HttpStatus.OK,
+      message: 'Purchased Product update successfully',
+    });
+  }
 }

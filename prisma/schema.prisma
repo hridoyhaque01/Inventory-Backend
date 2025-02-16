@@ -70,24 +70,33 @@ model Stock {
 }
 
 model ProductHistory {
-  id            String   @id @default(uuid())
-  product       Product  @relation(fields: [product_id], references: [id], onDelete: Cascade)
-  product_id    String
-  dealer        Dealer   @relation(fields: [dealer_id], references: [id], onDelete: Cascade)
-  dealer_id     String
-  stock         Stock    @relation(fields: [stock_id], references: [id], onDelete: Cascade)
-  stock_id      String
+  id            String      @id @default(uuid())
+  product       Product?    @relation(fields: [product_id], references: [id], onDelete: Cascade)
+  product_id    String?
+  dealer        Dealer?     @relation(fields: [dealer_id], references: [id], onDelete: Cascade)
+  dealer_id     String?
+  stock         Stock?      @relation(fields: [stock_id], references: [id], onDelete: Cascade)
+  stock_id      String?
   quantity      Int
-  price         BigInt   @default(0)
-  total_amount  BigInt   @default(0)
-  paid_amount   BigInt   @default(0)
-  due_amount    BigInt   @default(0)
-  purchase_date DateTime @default(now())
-  created_at    DateTime @default(now())
-  updated_at    DateTime @updatedAt
+  price         BigInt      @default(0)
+  total_amount  BigInt      @default(0)
+  paid_amount   BigInt      @default(0)
+  due_amount    BigInt      @default(0)
+  purchase_date DateTime    @default(now())
+  type          PuchaseType
+  created_at    DateTime    @default(now())
+  updated_at    DateTime    @updatedAt
 }
 
 enum Category {
   ELECTRONICS
   ELECTRICAL
+}
+
+enum PuchaseType {
+  PARTIAL
+  DUE
+  FULLPAYMENT
+  DUEPAYMENT
+  EXTRAPAYMENT
 }

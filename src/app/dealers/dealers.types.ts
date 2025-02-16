@@ -14,4 +14,9 @@ interface IUpdateDealer {
   provide_service?: string;
 }
 
-export type { ICreateDealer, IUpdateDealer };
+interface IDealerPayment {
+  amount?: number;
+  payment_date?: string;
+}
+
+export type { ICreateDealer, IDealerPayment, IUpdateDealer };

@@ -67,4 +67,19 @@ export class DealersController {
       message: 'dealer update successfully',
     });
   }
+
+  @UseGuards(AuthGuard)
+  @Post('/payment/:id')
+  async payDealer(
+    @Body('data') data: string,
+    @Param('id') id: string,
+    @Res() res: Response,
+  ) {
+    const dealer = await this.service.pay(id, data);
+    return res.status(201).json({
+      data: dealer,
+      status: HttpStatus.OK,
+      message: 'dealer payment successfully',
+    });
+  }
 }

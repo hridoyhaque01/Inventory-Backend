@@ -3,4 +3,12 @@ enum Category {
   ELECTRICAL = 'ELECTRICAL',
 }
 
-export { Category };
+enum PurchaseType {
+  partial = 'PARTIAL',
+  due = 'DUE',
+  fullPay = 'FULLPAYMENT',
+  duePay = 'DUEPAYMENT',
+  extraPay = 'EXTRAPAYMENT',
+}
+
+export { Category, PurchaseType };

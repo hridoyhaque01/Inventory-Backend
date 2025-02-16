@@ -1,6 +1,9 @@
 -- CreateEnum
 CREATE TYPE "Category" AS ENUM ('ELECTRONICS', 'ELECTRICAL');
 
+-- CreateEnum
+CREATE TYPE "PuchaseType" AS ENUM ('PARTIAL', 'DUE', 'FULLPAYMENT', 'DUEPAYMENT');
+
 -- CreateTable
 CREATE TABLE "User" (
     "id" TEXT NOT NULL,
@@ -27,7 +30,6 @@ CREATE TABLE "Product" (
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMP(3) NOT NULL,
     "user_id" TEXT,
-    "dealer_id" TEXT,
 
     CONSTRAINT "Product_pkey" PRIMARY KEY ("id")
 );
@@ -79,6 +81,7 @@ CREATE TABLE "ProductHistory" (
     "paid_amount" BIGINT NOT NULL DEFAULT 0,
     "due_amount" BIGINT NOT NULL DEFAULT 0,
     "purchase_date" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "type" "PuchaseType" NOT NULL,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMP(3) NOT NULL,
 
@@ -96,9 +99,6 @@ CREATE UNIQUE INDEX "Product_product_code_key" ON "Product"("product_code");
 
 -- AddForeignKey
 ALTER TABLE "Product" ADD CONSTRAINT "Product_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "Product" ADD CONSTRAINT "Product_dealer_id_fkey" FOREIGN KEY ("dealer_id") REFERENCES "Dealer"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Dealer" ADD CONSTRAINT "Dealer_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

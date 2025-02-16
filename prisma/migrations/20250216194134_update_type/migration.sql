@@ -1,0 +1,2 @@
+-- AlterEnum
+ALTER TYPE "PuchaseType" ADD VALUE 'EXTRAPAYMENT';

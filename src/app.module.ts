@@ -1,4 +1,3 @@
-import { BullModule } from '@nestjs/bullmq';
 import { Module, OnModuleInit } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
@@ -34,12 +33,6 @@ import { UploadService } from './config/multer/upload.service';
         };
       },
       inject: [ConfigService],
-    }),
-    BullModule.forRoot({
-      connection: {
-        host: 'localhost',
-        port: 6379,
-      },
     }),
     UsersModule,
     ProductsModule,

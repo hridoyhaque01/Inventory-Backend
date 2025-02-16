@@ -1,6 +1,12 @@
-import { Injectable } from '@nestjs/common';
-import { PrismaService, RedisService } from 'src/config';
-import { ICreateDealer, IUpdateDealer } from './dealers.types';
+import { HttpStatus, Injectable } from '@nestjs/common';
+import {
+  ErrorResponse,
+  loggerConfig,
+  PrismaService,
+  PurchaseType,
+  RedisService,
+} from 'src/config';
+import { ICreateDealer, IDealerPayment, IUpdateDealer } from './dealers.types';
 
 @Injectable()
 export class DbService {
@@ -45,5 +51,61 @@ export class DbService {
     });
     this.redis.delete('dealers:all');
     return dealer;
+  }
+
+  async payDealer(dealerId: string, data: IDealerPayment) {
+    // logic to pay dealer
+    return await this.db.$transaction(async (prisma) => {
+      const dealer = await prisma.dealer.findFirst({
+        where: {
+          id: dealerId,
+        },
+      });
+      if (!dealer) {
+        throw new ErrorResponse('Dealer not found', HttpStatus.NOT_FOUND);
+      }
+      const { due_amount } = dealer;
+      const { amount } = data;
+      const type =
+        amount > due_amount ? PurchaseType?.extraPay : PurchaseType?.duePay;
+      const paidAmount = Number(due_amount) - Number(amount);
+      const extraAmount = Number(amount) - Number(due_amount);
+      const totalAmount =
+        type === PurchaseType?.extraPay
+          ? Number(dealer.total_amount) + Number(extraAmount)
+          : dealer.total_amount;
+
+      loggerConfig.info(`Pay dealer totalAmount: ${totalAmount}`);
+      await prisma.dealer.update({
+        where: {
+          id: dealerId,
+        },
+        data: {
+          due_amount: paidAmount,
+          paid_amount: Number(dealer.paid_amount) + Number(amount),
+          total_amount: totalAmount,
+        },
+      });
+      await prisma.productHistory.create({
+        data: {
+          product: undefined,
+          dealer: { connect: { id: dealerId } },
+          stock: undefined,
+          quantity: 0,
+          price: 0,
+          total_amount: due_amount,
+          paid_amount: amount,
+          due_amount: Number(due_amount) - Number(amount),
+          purchase_date: data.payment_date,
+          type: type,
+        },
+      });
+      this.redis.delete('dealers:all');
+      return {
+        type,
+        amount,
+        currentDue: Number(due_amount) - Number(amount),
+      };
+    });
   }
 }

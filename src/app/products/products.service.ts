@@ -87,4 +87,47 @@ export class ProductsService {
       throw new ErrorResponse(error, HttpStatus.BAD_REQUEST);
     }
   }
+
+  async history() {
+    try {
+      return await this.db.purchaseHistory();
+    } catch (error) {
+      if (error instanceof ErrorResponse) {
+        throw error;
+      }
+      throw new ErrorResponse(error, HttpStatus.BAD_REQUEST);
+    }
+  }
+
+  async findHistory(productId: string) {
+    try {
+      return await this.db.findProductPurchaseHistory(productId);
+    } catch (error) {
+      if (error instanceof ErrorResponse) {
+        throw error;
+      }
+      throw new ErrorResponse(error, HttpStatus.BAD_REQUEST);
+    }
+  }
+
+  async updatePurchase(purchaseId: string, data: string) {
+    try {
+      loggerConfig.info(`Purchase product request data: ${data}`);
+      if (!data) {
+        throw new ErrorResponse('data not found', HttpStatus.BAD_REQUEST);
+      }
+      const parsedData = JSON.parse(data);
+      const formData = plainToClass(PurchaseProduct, parsedData, {
+        excludeExtraneousValues: true,
+      });
+      await validateOrReject(formData);
+      const product = await this.db.updatePurchaseHistory(purchaseId, formData);
+      return product;
+    } catch (error) {
+      if (error instanceof ErrorResponse) {
+        throw error;
+      }
+      throw new ErrorResponse(error, HttpStatus.BAD_REQUEST);
+    }
+  }
 }
