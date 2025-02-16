@@ -67,11 +67,11 @@ export class DbService {
       const { due_amount } = dealer;
       const { amount } = data;
       const type =
-        amount > due_amount ? PurchaseType?.extraPay : PurchaseType?.duePay;
+        amount > due_amount ? PurchaseType?.dueExtraPay : PurchaseType?.duePay;
       const paidAmount = Number(due_amount) - Number(amount);
       const extraAmount = Number(amount) - Number(due_amount);
       const totalAmount =
-        type === PurchaseType?.extraPay
+        type === PurchaseType?.dueExtraPay
           ? Number(dealer.total_amount) + Number(extraAmount)
           : dealer.total_amount;
 

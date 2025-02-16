@@ -9,6 +9,7 @@ enum PurchaseType {
   fullPay = 'FULLPAYMENT',
   duePay = 'DUEPAYMENT',
   extraPay = 'EXTRAPAYMENT',
+  dueExtraPay = 'DUEEXTRAPAYMENT',
 }
 
 export { Category, PurchaseType };
