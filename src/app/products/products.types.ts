@@ -2,7 +2,7 @@ import { Category } from 'src/config';
 
 interface ICreateProduct {
   brand_name: string;
-  brand_code: string;
+  sub_brand_code: string;
   sub_brand_name?: string;
   product_name: string;
   product_code: string;
@@ -21,10 +21,10 @@ interface IPurchaseProduct {
   dealer_id: string;
   stock_id?: string;
   quantity: number;
-  price: bigint;
-  total_amount: bigint;
-  paid_amount: bigint;
-  due_amount: bigint;
+  price: number;
+  total_amount: number;
+  paid_amount: number;
+  due_amount: number;
   purchase_date: Date;
   guaranty_date?: string;
   warranty_date?: string;

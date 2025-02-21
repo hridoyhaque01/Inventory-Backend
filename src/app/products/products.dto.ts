@@ -7,13 +7,13 @@ export class CreateProduct {
   @Expose()
   brand_name: string;
 
-  @IsNotEmpty({ message: 'Brand code is required' })
-  @Expose()
-  brand_code: string;
-
   @Transform(({ value }) => (value === '' ? 'N/A' : value))
   @Expose()
   sub_brand_name: string;
+
+  @Transform(({ value }) => (value === '' ? 'N/A' : value))
+  @Expose()
+  sub_brand_code: string;
 
   @IsNotEmpty({ message: 'Product name is required' })
   @Expose()
@@ -35,6 +35,9 @@ export class UpdateProduct {
 
   @Expose()
   sub_brand_name?: string;
+
+  @Expose()
+  sub_brand_code?: string;
 
   @Expose()
   product_name: string;
@@ -64,22 +67,22 @@ export class PurchaseProduct {
   @IsNumber({}, { message: 'Price must be a number' })
   @IsNotEmpty({ message: 'Price is required' })
   @Expose()
-  price: bigint;
+  price: number;
 
   @IsNumber({}, { message: 'Total amount be a number' })
   @IsNotEmpty({ message: 'Total amount is required' })
   @Expose()
-  total_amount: bigint;
+  total_amount: number;
 
   @IsNumber({}, { message: 'Paid amount be a number' })
   @IsNotEmpty({ message: 'Paid amount is required' })
   @Expose()
-  paid_amount: bigint;
+  paid_amount: number;
 
   @IsNumber({}, { message: 'Due amount be a number' })
   @IsNotEmpty({ message: 'Due amount is required' })
   @Expose()
-  due_amount: bigint;
+  due_amount: number;
 
   @IsNotEmpty({ message: 'Purchase date is required' })
   @Expose()

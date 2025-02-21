@@ -4,8 +4,11 @@ import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { ThrottlerModule, ThrottlerModuleOptions } from '@nestjs/throttler';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { CustomersModule } from './app/customers/customers.module';
 import { DealersModule } from './app/dealers/dealers.module';
+import { IssuesModule } from './app/issues/issues.module';
 import { ProductsModule } from './app/products/products.module';
+import { SalesModule } from './app/sales/sales.module';
 import { UsersModule } from './app/users/users.module';
 import { AppConfig, envConfig, PrismaService, RedisService } from './config';
 import { MailService } from './config/mails/mail.service';
@@ -37,6 +40,9 @@ import { UploadService } from './config/multer/upload.service';
     UsersModule,
     ProductsModule,
     DealersModule,
+    CustomersModule,
+    SalesModule,
+    IssuesModule,
   ],
   controllers: [AppController],
   providers: [

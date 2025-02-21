@@ -8,22 +8,23 @@ datasource db {
 }
 
 model User {
-  id         String    @id @default(uuid())
-  email      String    @unique
-  username   String?   @default("N/A")
+  id         String     @id @default(uuid())
+  email      String     @unique
+  username   String?    @default("N/A")
   password   String
-  image_url  String    @default("N/A")
-  created_at DateTime  @default(now())
-  updated_at DateTime  @updatedAt
+  image_url  String     @default("N/A")
+  created_at DateTime   @default(now())
+  updated_at DateTime   @updatedAt
   products   Product[]
   dealers    Dealer[]
+  Customer   Customer[]
 }
 
 model Product {
   id              String           @id @default(uuid())
   brand_name      String
-  brand_code      String           @unique
   sub_brand_name  String?          @default("N/A")
+  sub_brand_code  String           @default("N/A")
   product_name    String
   product_code    String           @unique
   quantity        Int              @default(0)
@@ -88,6 +89,66 @@ model ProductHistory {
   updated_at    DateTime    @updatedAt
 }
 
+model Customer {
+  id           String        @id @default(uuid())
+  name         String
+  email        String?       @default("N/A")
+  phone        String?       @default("N/A")
+  address      String?       @default("N/A")
+  role         CustomerRole? @default(NORMAL)
+  total_amount BigInt        @default(0)
+  paid_amount  BigInt        @default(0)
+  due_amount   BigInt        @default(0)
+  store        User          @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id      String
+  created_at   DateTime      @default(now())
+  updated_at   DateTime      @updatedAt
+  Sales        Sales[]
+}
+
+model Sales {
+  id            String       @id @default(uuid())
+  total_amount  BigInt       @default(0)
+  paid_amount   BigInt       @default(0)
+  due_amount    BigInt       @default(0)
+  type          PuchaseType
+  purchase_date DateTime     @default(now())
+  invoice_no    String       @unique
+  orders        SaleOrders[]
+  customer_id   String?
+  customer      Customer?    @relation(fields: [customer_id], references: [id], onDelete: Cascade)
+  created_at    DateTime     @default(now())
+  updated_at    DateTime     @updatedAt
+  Issues        Issues[]
+}
+
+model SaleOrders {
+  id         String   @id @default(uuid())
+  stock_id   String
+  price      BigInt
+  quantity   Int
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  sales      Sales?   @relation(fields: [sales_id], references: [id])
+  sales_id   String?
+  Issues     Issues[]
+}
+
+model Issues {
+  id         String      @id @default(uuid())
+  order      SaleOrders? @relation(fields: [order_id], references: [id])
+  order_id   String
+  sale       Sales?      @relation(fields: [sale_id], references: [id])
+  sale_id    String
+  quantity   Int
+  reason     String
+  status     IssueStatus
+  issue_type IssueType
+  issue_date String
+  created_at DateTime    @default(now())
+  updated_at DateTime    @updatedAt
+}
+
 enum Category {
   ELECTRONICS
   ELECTRICAL
@@ -100,4 +161,22 @@ enum PuchaseType {
   DUEPAYMENT
   EXTRAPAYMENT
   DUEEXTRAPAYMENT
+}
+
+enum CustomerRole {
+  NORMAL
+  RESELLER
+}
+
+enum IssueType {
+  NONE
+  WARENTY
+  GUARANTEE
+}
+
+enum IssueStatus {
+  OPEN
+  HOLD
+  PENDING
+  RESOLVED
 }
