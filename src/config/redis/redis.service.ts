@@ -8,10 +8,7 @@ export class RedisService implements OnApplicationShutdown {
 
   constructor() {
     const env = envConfig();
-    this.redisClient = new Redis({
-      host: env.redis.host,
-      port: env.redis.port,
-    });
+    this.redisClient = new Redis(env.redis.url);
   }
 
   /**

@@ -9,5 +9,7 @@ export { default as loggerConfig } from './logger/logger.config';
 export { default as mailConfig } from './mails/mail.config';
 export * from './mails/mail.service';
 export * from './multer/upload.service';
+export { default as errorCodes } from './prisma/errorMessages';
 export * from './prisma/prisma.service';
 export * from './redis/redis.service';
+export * from './types';
