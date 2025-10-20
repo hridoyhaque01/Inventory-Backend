@@ -28,7 +28,8 @@ export default () => ({
     host: process.env.SERVER_HOST,
   },
   redis: {
-    host: process.env.REDIS_HOST,
-    port: parseInt(process.env.REDIS_PORT || '') || 6379,
+    url: process.env.REDIS_URL,
+    // host: process.env.REDIS_HOST,
+    // port: parseInt(process.env.REDIS_PORT || '') || 6379,
   },
 });

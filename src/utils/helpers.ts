@@ -1,3 +1,5 @@
+import { PurchaseType } from 'src/config';
+
 const getUnixTime = (type: string = 's', extraTime: number = 0): number => {
   const time = Date.now();
   const extraMilliseconds = extraTime * 60 * 1000;
@@ -17,7 +19,9 @@ const getOtp = (digits: number = 6): number => {
 
 const filterUndefined = (obj: Record<string, any>) => {
   return Object.fromEntries(
-    Object.entries(obj).filter(([_, value]) => value !== undefined),
+    Object.entries(obj).filter(
+      ([_, value]) => value !== undefined && value !== null && value !== '',
+    ),
   );
 };
 
@@ -25,17 +29,16 @@ const isEmptyObj = (obj: Record<string, any>) => {
   return Object.entries(obj).length === 0;
 };
 
-const getObjectId = (): string => {
-  const timestamp = Math.floor(Date.now() / 1000).toString(16);
-  const machineId = Math.random().toString(16).slice(2, 8);
-  const processId = Math.floor(Math.random() * 65536)
-    .toString(16)
-    .padStart(4, '0');
-  const counter = Math.floor(Math.random() * 16777216)
-    .toString(16)
-    .padStart(6, '0');
-  const objectId = timestamp + machineId + processId + counter;
-  return objectId;
+const getPurchaseType = (amount: number = 0, totalAmount: number = 0) => {
+  if (amount === 0) {
+    return PurchaseType.fullPay;
+  } else if (amount > 0) {
+    return PurchaseType.partial;
+  } else if (amount > totalAmount) {
+    return PurchaseType.extraPay;
+  } else {
+    return PurchaseType.duePay;
+  }
 };
 
-export { filterUndefined, getObjectId, getOtp, getUnixTime, isEmptyObj };
+export { filterUndefined, getOtp, getPurchaseType, getUnixTime, isEmptyObj };

@@ -26,7 +26,7 @@ export class MailService {
     const mailOptions = {
       from: this.configService.get<string>('mail.username'),
       to,
-      subject: 'Test Email',
+      subject: 'Email Verification',
       html: htmlTemplate,
     };
 
